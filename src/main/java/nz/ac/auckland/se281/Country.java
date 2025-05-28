@@ -5,10 +5,10 @@ import java.util.List;
 public class Country {
   private String country;
   private String continent;
-  private String fuelCount;
+  private int fuelCount;
   private List<String> neighbours;
 
-  Country(String country, String continent, String fuelCount, List<String> neighbours) {
+  Country(String country, String continent, int fuelCount, List<String> neighbours) {
     this.country = country;
     this.continent = continent;
     this.fuelCount = fuelCount;
@@ -23,7 +23,7 @@ public class Country {
     return continent;
   }
 
-  public String getFuelCount() {
+  public int getFuelCount() {
     return fuelCount;
   }
 
