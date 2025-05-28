@@ -42,15 +42,24 @@ public class MapEngine {
 
   /** this method is invoked when the user run the command info-country. */
   public void showInfoCountry() {
-    String input = Utils.scanner.nextLine();
-    if (countryMap.containsKey(input)) {
-      Country country = countryMap.get(input);
+    while (true) {
+      MessageCli.INSERT_COUNTRY.printMessage();
 
-      MessageCli.COUNTRY_INFO.printMessage(
-          country.getCountry(),
-          country.getContinent(),
-          country.getFuelCount(),
-          country.getNeighbours().toString());
+      String input = Utils.scanner.nextLine();
+      input = Utils.capitalizeFirstLetterOfEachWord(input);
+
+      if (countryMap.containsKey(input)) {
+        Country country = countryMap.get(input);
+
+        MessageCli.COUNTRY_INFO.printMessage(
+            country.getCountry(),
+            country.getContinent(),
+            country.getFuelCount(),
+            country.getNeighbours().toString());
+        break;
+      } else {
+        MessageCli.INVALID_COUNTRY.printMessage(input);
+      }
     }
   }
 
