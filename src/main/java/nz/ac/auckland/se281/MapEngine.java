@@ -1,5 +1,6 @@
 package nz.ac.auckland.se281;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -19,15 +20,23 @@ public class MapEngine {
     List<String> adjacencies = Utils.readAdjacencies();
     countryMap = new HashMap<>();
 
+    int i = 0;
     for (String country : countries) {
       String[] countryInfo = country.split(",");
 
       String countryName = countryInfo[0];
       String countryContinent = countryInfo[1];
-      String countryNeighbours = countryInfo[2];
+      String fuelCount = countryInfo[2];
 
-      Country place = new Country(countryName, countryContinent, countryNeighbours);
+      String[] neighbours = adjacencies.get(i).split(",");
+      List<String> countryNeighbours = new ArrayList<>();
+      for (int n = 1; n < neighbours.length; n++) {
+        countryNeighbours.add(neighbours[n]);
+      }
+
+      Country place = new Country(countryName, countryContinent, fuelCount, countryNeighbours);
       countryMap.put(countryName, place);
+      i++;
     }
   }
 
@@ -38,7 +47,10 @@ public class MapEngine {
       Country country = countryMap.get(input);
 
       MessageCli.COUNTRY_INFO.printMessage(
-          country.getCountry(), country.getContinent(), country.getNeighbours());
+          country.getCountry(),
+          country.getContinent(),
+          country.getFuelCount(),
+          country.getNeighbours().toString());
     }
   }
 
