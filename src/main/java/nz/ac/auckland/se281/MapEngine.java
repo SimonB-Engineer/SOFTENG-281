@@ -52,12 +52,9 @@ public class MapEngine {
     // loop occurs until valid country input
     while (true) {
       MessageCli.INSERT_COUNTRY.printMessage();
-
-      String input = Utils.scanner.nextLine();
-      input = Utils.capitalizeFirstLetterOfEachWord(input);
       // checking if the input is a valid country
-      if (countryMap.containsKey(input)) {
-        Country country = countryMap.get(input);
+      try {
+        Country country = getCountryFromInput();
 
         MessageCli.COUNTRY_INFO.printMessage(
             country.getCountry(),
@@ -65,10 +62,22 @@ public class MapEngine {
             String.valueOf(country.getFuelCount()),
             country.getNeighbours().toString());
         break;
-      } else {
-        MessageCli.INVALID_COUNTRY.printMessage(input);
+      } catch (InvalidCountryNameException e) {
+        MessageCli.INVALID_COUNTRY.printMessage(e.getMessage());
       }
     }
+  }
+
+  /** method to throw exception when invalid country name is inputted */
+  private Country getCountryFromInput() throws InvalidCountryNameException {
+    String input = Utils.scanner.nextLine();
+    input = Utils.capitalizeFirstLetterOfEachWord(input);
+    // throw exception if input is not a country
+    if (!countryMap.containsKey(input)) {
+      throw new InvalidCountryNameException(input);
+    }
+
+    return countryMap.get(input);
   }
 
   /** this method is invoked when the user run the command route. */
