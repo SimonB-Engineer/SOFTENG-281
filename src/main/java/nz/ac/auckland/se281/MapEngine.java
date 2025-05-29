@@ -7,7 +7,7 @@ import java.util.Map;
 
 /** This class is the main entry point. */
 public class MapEngine {
-  Map<String, Country> countryMap;
+  private Map<String, Country> countryMap;
 
   public MapEngine() {
     // add other code here if you want
@@ -49,29 +49,49 @@ public class MapEngine {
 
   /** this method is invoked when the user run the command info-country. */
   public void showInfoCountry() {
+    Country country = null;
     // loop occurs until valid country input
-    while (true) {
+    while (country == null) {
       MessageCli.INSERT_COUNTRY.printMessage();
-      // checking if the input is a valid country
-      try {
-        Country country = getCountryFromInput();
-
-        MessageCli.COUNTRY_INFO.printMessage(
-            country.getCountry(),
-            country.getContinent(),
-            String.valueOf(country.getFuelCount()),
-            country.getNeighbours().toString());
-        break;
-      } catch (InvalidCountryNameException e) {
-        MessageCli.INVALID_COUNTRY.printMessage(e.getMessage());
-      }
+      country = getValidCountry();
     }
+    // displaying the country info
+    MessageCli.COUNTRY_INFO.printMessage(
+        country.getCountry(),
+        country.getContinent(),
+        String.valueOf(country.getFuelCount()),
+        country.getNeighbours().toString());
   }
 
   /** this method is invoked when the user run the command route. */
-  public void showRoute() {}
+  public void showRoute() {
+    Country start = null;
+    Country destination = null;
 
-  /** method to get country input and throw an exception for invalid country */
+    while (start == null) {
+      MessageCli.INSERT_SOURCE.printMessage();
+      start = getValidCountry();
+    }
+    while (destination == null) {
+      MessageCli.INSERT_DESTINATION.printMessage();
+      destination = getValidCountry();
+    }
+    if (start.equals(destination)) {
+      MessageCli.NO_CROSSBORDER_TRAVEL.printMessage();
+    }
+  }
+
+  /** method catches exception if one does exist. */
+  private Country getValidCountry() {
+    try {
+      return getCountryFromInput();
+    } catch (InvalidCountryNameException e) {
+      MessageCli.INVALID_COUNTRY.printMessage(e.getMessage());
+      return null;
+    }
+  }
+
+  /** method to get country input and throw an exception for invalid country. */
   private Country getCountryFromInput() throws InvalidCountryNameException {
     String input = Utils.scanner.nextLine();
     input = Utils.capitalizeFirstLetterOfEachWord(input);
