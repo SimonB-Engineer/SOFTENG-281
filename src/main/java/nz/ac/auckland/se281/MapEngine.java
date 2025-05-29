@@ -68,7 +68,10 @@ public class MapEngine {
     }
   }
 
-  /** method to throw exception when invalid country name is inputted */
+  /** this method is invoked when the user run the command route. */
+  public void showRoute() {}
+
+  /** method to get country input and throw an exception for invalid country */
   private Country getCountryFromInput() throws InvalidCountryNameException {
     String input = Utils.scanner.nextLine();
     input = Utils.capitalizeFirstLetterOfEachWord(input);
@@ -76,10 +79,6 @@ public class MapEngine {
     if (!countryMap.containsKey(input)) {
       throw new InvalidCountryNameException(input);
     }
-
     return countryMap.get(input);
   }
-
-  /** this method is invoked when the user run the command route. */
-  public void showRoute() {}
 }
