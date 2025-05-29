@@ -80,6 +80,7 @@ public class MapEngine {
       MessageCli.INSERT_DESTINATION.printMessage();
       destination = getValidCountry();
     }
+
     // printing out path depending on the start and destination countries
     if (start.equals(destination)) {
       MessageCli.NO_CROSSBORDER_TRAVEL.printMessage();
@@ -90,15 +91,47 @@ public class MapEngine {
       // displaying the shortest path from starting country to destination country
       List<String> shortestPath = getShortestPath(startCountry, destCountry);
       MessageCli.ROUTE_INFO.printMessage(shortestPath.toString());
+
+      // hashmap with continent as the key and fuel used in continent as the value
+      Map<String, Integer> continentMap = new HashMap<>();
+      for (Country country : countryMap.values()) {
+        String continent = country.getContinent();
+        continentMap.put(continent, 0);
+      }
       // obtaining the total fuel count required for the travel
       int totalFuel = 0;
+      List<String> visitedContinents = new ArrayList<>();
+      // loop to get continent and total fuel used in the journey
       for (String country : shortestPath) {
+        // setting specific country as variable place
+        Country place = countryMap.get(country);
+        String continent = place.getContinent();
+        // adding continents in ordered of visited
+        if (!visitedContinents.contains(continent)) {
+          visitedContinents.add(continent);
+        }
+        // if statement to exclude start and destination country in fuel calculation
         if (!(country.equals(startCountry) || country.equals(destCountry))) {
-          totalFuel += countryMap.get(country).getFuelCount();
+          // initialized values
+          int countryFuel = place.getFuelCount();
+          int continentFuel = continentMap.get(continent);
+          // adding to total fuel required
+          totalFuel += countryFuel;
+          // adding to fuel used in specific continent
+          continentMap.put(continent, continentFuel + countryFuel);
         }
       }
+      // displaying the total fuel used on the journey
       String fuelTotal = String.valueOf(totalFuel);
       MessageCli.FUEL_INFO.printMessage(fuelTotal);
+
+      // setting up format to display fuel used per continent
+      List<String> continentFuels = new ArrayList<>();
+      for (String continent : visitedContinents) {
+        String fuelFormat = continent + " (" + continentMap.get(continent) + ")";
+        continentFuels.add(fuelFormat);
+      }
+      MessageCli.CONTINENT_INFO.printMessage(continentFuels.toString());
     }
   }
 
