@@ -84,8 +84,21 @@ public class MapEngine {
     if (start.equals(destination)) {
       MessageCli.NO_CROSSBORDER_TRAVEL.printMessage();
     } else {
-      List<String> shortestPath = getShortestPath(start.getCountry(), destination.getCountry());
+      // initializing variables for start and destination country names
+      String startCountry = start.getCountry();
+      String destCountry = destination.getCountry();
+      // displaying the shortest path from starting country to destination country
+      List<String> shortestPath = getShortestPath(startCountry, destCountry);
       MessageCli.ROUTE_INFO.printMessage(shortestPath.toString());
+      // obtaining the total fuel count required for the travel
+      int totalFuel = 0;
+      for (String country : shortestPath) {
+        if (!(country.equals(startCountry) || country.equals(destCountry))) {
+          totalFuel += countryMap.get(country).getFuelCount();
+        }
+      }
+      String fuelTotal = String.valueOf(totalFuel);
+      MessageCli.FUEL_INFO.printMessage(fuelTotal);
     }
   }
 
@@ -104,6 +117,7 @@ public class MapEngine {
       // checking if the string being checked is the final destination
       if (String.equals(destination)) {
         List<String> countryPath = new ArrayList<>();
+        // adding relevant countries to the countryPath list
         for (String i = destination; i != null; i = parent.get(i)) {
           countryPath.add(i);
         }
