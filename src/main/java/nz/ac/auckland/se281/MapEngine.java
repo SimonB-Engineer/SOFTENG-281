@@ -1,9 +1,12 @@
 package nz.ac.auckland.se281;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import java.util.Queue;
 
 /** This class is the main entry point. */
 public class MapEngine {
@@ -67,18 +70,57 @@ public class MapEngine {
   public void showRoute() {
     Country start = null;
     Country destination = null;
-
+    // loop until valid country for starting point
     while (start == null) {
       MessageCli.INSERT_SOURCE.printMessage();
       start = getValidCountry();
     }
+    // loop until valid country for destination point
     while (destination == null) {
       MessageCli.INSERT_DESTINATION.printMessage();
       destination = getValidCountry();
     }
+    // printing out path depending on the start and destination countries
     if (start.equals(destination)) {
       MessageCli.NO_CROSSBORDER_TRAVEL.printMessage();
+    } else {
+      List<String> shortestPath = getShortestPath(start.getCountry(), destination.getCountry());
+      MessageCli.ROUTE_INFO.printMessage(shortestPath.toString());
     }
+  }
+
+  /** method to find the shortest path from starting country to destination country. */
+  public List<String> getShortestPath(String start, String destination) {
+    List<String> visited = new ArrayList<>();
+    Queue<String> queue = new LinkedList<>();
+    Map<String, String> parent = new HashMap<>();
+    // adding starting destination as initial place to all lists
+    queue.add(start);
+    visited.add(start);
+    parent.put(start, null);
+    // loop continues until queue list is empty
+    while (!queue.isEmpty()) {
+      String String = queue.poll();
+      // checking if the string being checked is the final destination
+      if (String.equals(destination)) {
+        List<String> countryPath = new ArrayList<>();
+        for (String i = destination; i != null; i = parent.get(i)) {
+          countryPath.add(i);
+        }
+        // reversing the order of the list to make it the right way around
+        Collections.reverse(countryPath);
+        return countryPath;
+      }
+      // adding adjacent countries to the lists
+      for (String n : countryMap.get(String).getNeighbours()) {
+        if (!visited.contains(n)) {
+          visited.add(n);
+          queue.add(n);
+          parent.put(n, String);
+        }
+      }
+    }
+    return new ArrayList<>();
   }
 
   /** method catches exception if one does exist. */
