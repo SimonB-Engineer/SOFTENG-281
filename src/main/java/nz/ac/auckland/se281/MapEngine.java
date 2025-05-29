@@ -125,13 +125,24 @@ public class MapEngine {
       String fuelTotal = String.valueOf(totalFuel);
       MessageCli.FUEL_INFO.printMessage(fuelTotal);
 
+      int maxFuel = -1;
+      String maxContinent = null;
       // setting up format to display fuel used per continent
       List<String> continentFuels = new ArrayList<>();
       for (String continent : visitedContinents) {
-        String fuelFormat = continent + " (" + continentMap.get(continent) + ")";
+        int fuel = continentMap.get(continent);
+        // checking if current fuel is higher than the current max
+        if (fuel > maxFuel) {
+          maxFuel = fuel;
+          maxContinent = continent;
+        }
+        String fuelFormat = continent + " (" + String.valueOf(fuel) + ")";
         continentFuels.add(fuelFormat);
       }
       MessageCli.CONTINENT_INFO.printMessage(continentFuels.toString());
+
+      String maxfuelFormat = maxContinent + " (" + String.valueOf(maxFuel) + ")";
+      MessageCli.FUEL_CONTINENT_INFO.printMessage(maxfuelFormat);
     }
   }
 
