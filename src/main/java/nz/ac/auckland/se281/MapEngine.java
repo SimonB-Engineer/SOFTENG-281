@@ -3,10 +3,12 @@ package nz.ac.auckland.se281;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Queue;
+import java.util.Set;
 
 /** This class is the main entry point. */
 public class MapEngine {
@@ -100,16 +102,14 @@ public class MapEngine {
       }
       // obtaining the total fuel count required for the travel
       int totalFuel = 0;
-      List<String> visitedContinents = new ArrayList<>();
+      Set<String> visitedContinents = new LinkedHashSet<>();
       // loop to get continent and total fuel used in the journey
       for (String country : shortestPath) {
         // setting specific country as variable place
         Country place = countryMap.get(country);
         String continent = place.getContinent();
         // adding continents in ordered of visited
-        if (!visitedContinents.contains(continent)) {
-          visitedContinents.add(continent);
-        }
+        visitedContinents.add(continent);
         // if statement to exclude start and destination country in fuel calculation
         if (!(country.equals(startCountry) || country.equals(destCountry))) {
           // initialized values
