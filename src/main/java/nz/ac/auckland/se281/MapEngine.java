@@ -157,9 +157,9 @@ public class MapEngine {
     parent.put(start, null);
     // loop continues until queue list is empty
     while (!queue.isEmpty()) {
-      String String = queue.poll();
+      String str = queue.poll();
       // checking if the string being checked is the final destination
-      if (String.equals(destination)) {
+      if (str.equals(destination)) {
         List<String> countryPath = new ArrayList<>();
         // adding relevant countries to the countryPath list
         for (String i = destination; i != null; i = parent.get(i)) {
@@ -170,11 +170,11 @@ public class MapEngine {
         return countryPath;
       }
       // adding adjacent countries to the lists
-      for (String n : countryMap.get(String).getNeighbours()) {
+      for (String n : countryMap.get(str).getNeighbours()) {
         if (!visited.contains(n)) {
           visited.add(n);
           queue.add(n);
-          parent.put(n, String);
+          parent.put(n, str);
         }
       }
     }
