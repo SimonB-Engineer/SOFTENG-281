@@ -25,16 +25,21 @@ public class Country {
 
   @Override
   public boolean equals(Object obj) {
+    // returns true if they are the same object
     if (this == obj) {
       return true;
     }
+    // returns false if object for comparison is null
     if (obj == null) {
       return false;
     }
+    // returns false if not the same class
     if (getClass() != obj.getClass()) {
       return false;
     }
+    // polymorphing object for comparison into country class
     Country other = (Country) obj;
+    // return false if both countries are null
     if (country == null) {
       if (other.country != null) {
         return false;
@@ -42,6 +47,7 @@ public class Country {
     } else if (!country.equals(other.country)) {
       return false;
     }
+    // returns true if countries are equal
     return true;
   }
 
